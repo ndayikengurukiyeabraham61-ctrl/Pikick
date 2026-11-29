@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="rw">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -27,57 +27,53 @@ input{width:48px;padding:7px;text-align:center;border-radius:7px;border:none;fon
 </head>
 <body>
 <h1>⚽ PiKick</h1>
-<span class="badge">Tomboza Imikino • Zamura Impano z'Abana</span>
+<span class="badge">Predict Matches • Grow Youth Talent</span>
 
 <div class="tabs">
-<button onclick="showTab('play')">🎮 Gukina</button>
+<button onclick="showTab('play')">🎮 Play</button>
 <button onclick="showTab('board')" class="secondary">🏆 Leaderboard</button>
-<button onclick="showTab('talent')" class="secondary">🌟 Impano</button>
+<button onclick="showTab('talent')" class="secondary">🌟 Talent</button>
 </div>
 
-<!-- PROFILE -->
 <div class="card">
-<h3>👤 Konti Yawe</h3>
-<button onclick="loginPi()">Injira na Pi Network</button>
-<p id="status" class="blue">Nturinjira muri konti yawe</p>
-<p>⭐ <b>Points Zawe:</b> <span id="myPoints" class="gold">0</span> &nbsp;|&nbsp; 🎯 Predictions: <span id="myCount">0</span> &nbsp;|&nbsp; 🔥 Streak: <span id="myStreak">0</span></p>
+<h3>👤 Your Account</h3>
+<button onclick="loginPi()">Login with Pi Network</button>
+<p id="status" class="blue">You are not logged in</p>
+<p>⭐ <b>Your Points:</b> <span id="myPoints" class="gold">0</span> &nbsp;|&nbsp; 🎯 Predictions: <span id="myCount">0</span> &nbsp;|&nbsp; 🔥 Streak: <span id="myStreak">0</span></p>
 </div>
 
-<!-- PLAY -->
 <div id="tab-play">
 <div class="card">
-<h3>🎮 Tomboza Imikino y'Umunsi</h3>
-<p class="small">3 Points = Score nyayo &nbsp;•&nbsp; 1 Point = Uwatsinze gusa &nbsp;•&nbsp; 0 = Wabeshye</p>
+<h3>🎮 Predict Today's Matches</h3>
+<p class="small">3 Points = Exact Score &nbsp;•&nbsp; 1 Point = Correct Winner &nbsp;•&nbsp; 0 = Wrong</p>
 <div id="matches"></div>
 </div>
 
 <div class="card">
-<h3>✅ Injiza Ibisubizo Nyayo (Admin)</h3>
-<p class="small">Iyo imikino irangiye, andika ibisubizo nyayo hano kugira Points ziboneke.</p>
+<h3>✅ Enter Real Results (Admin)</h3>
+<p class="small">When matches finish, enter the real scores here to calculate Points.</p>
 <div id="results"></div>
-<button onclick="calculatePoints()" class="secondary">Bara Points Zanjye</button>
+<button onclick="calculatePoints()" class="secondary">Calculate My Points</button>
 <p id="calcResult" class="green"></p>
 </div>
 </div>
 
-<!-- LEADERBOARD -->
 <div id="tab-board" class="hidden">
 <div class="card">
 <h3>🏆 Leaderboard</h3>
 <div id="leaderboard"></div>
-<p class="small">Leaderboard ibika kuri téléphone yawe. Iyo abandi bakinnye kuri téléphone zabo, bazabona zabo.</p>
-<button onclick="resetAll()" class="secondary">Siba Byose (Tangira Bushya)</button>
+<p class="small">Leaderboard is saved on your phone. Others will see their own on their phones.</p>
+<button onclick="resetAll()" class="secondary">Reset All (Start Fresh)</button>
 </div>
 </div>
 
-<!-- TALENT -->
 <div id="tab-talent" class="hidden">
 <div class="card">
-<h3>🌟 Ikigega cy'Impano z'Abana</h3>
-<p class="small">Buri prediction utanga ufasha kumenyekanisha impano z'abana b'i Burundi / Rwanda.</p>
-<p><strong>Intego y'ukwezi:</strong> 45 / 100 Pi</p>
+<h3>🌟 Youth Talent Fund</h3>
+<p class="small">Every prediction you make helps promote youth football talent in Burundi / Rwanda.</p>
+<p><strong>Monthly Goal:</strong> 45 / 100 Pi</p>
 <div style="background:#0f172a;border-radius:10px;height:14px;overflow:hidden"><div style="background:#facc15;width:45%;height:100%"></div></div>
-<p class="small" style="margin-top:10px">Abana 12 bamaze gufashwa muri uku kwezi ⚽</p>
+<p class="small" style="margin-top:10px">12 kids already supported this month ⚽</p>
 </div>
 </div>
 
@@ -105,8 +101,8 @@ let html="";
 matches.forEach(m=>{
 let p = preds[m.id]||{h:"",a:""};
 let r = realResults[m.id];
-let done = r ? `<br><span class="green">Ibisubizo nyayo: ${r.h} - ${r.a}</span>` : "";
-html+=`<div class="match"><b>${m.home} vs ${m.away}</b><br><span class="small">${m.time}</span><div class="teams"><span>${m.home}</span><div><input type="number" id="h${m.id}" value="${p.h}" min="0" placeholder="0"> - <input type="number" id="a${m.id}" value="${p.a}" min="0" placeholder="0"></div><span>${m.away}</span></div><button onclick="savePred(${m.id})">Tanga Prediction</button><p id="msg${m.id}" class="green small"></p>${done}</div>`;
+let done = r ? `<br><span class="green">Real Result: ${r.h} - ${r.a}</span>` : "";
+html+=`<div class="match"><b>${m.home} vs ${m.away}</b><br><span class="small">${m.time}</span><div class="teams"><span>${m.home}</span><div><input type="number" id="h${m.id}" value="${p.h}" min="0" placeholder="0"> - <input type="number" id="a${m.id}" value="${p.a}" min="0" placeholder="0"></div><span>${m.away}</span></div><button onclick="savePred(${m.id})">Submit Prediction</button><p id="msg${m.id}" class="green small"></p>${done}</div>`;
 });
 document.getElementById('matches').innerHTML=html;
 
@@ -123,13 +119,13 @@ renderBoard();
 function savePred(id){
 let h=document.getElementById('h'+id).value;
 let a=document.getElementById('a'+id).value;
-if(h===""||a===""){document.getElementById('msg'+id).innerText="Banza wandike ibitego byombi!";return;}
+if(h===""||a===""){document.getElementById('msg'+id).innerText="Please enter both scores first!";return;}
 let isNew = !preds[id];
 preds[id]={h:parseInt(h),a:parseInt(a)};
 localStorage.setItem('pikick_preds',JSON.stringify(preds));
 if(isNew){myCount++;localStorage.setItem('pikick_count',myCount);}
 let m=matches.find(x=>x.id===id);
-document.getElementById('msg'+id).innerText="✅ Watomboreye: "+m.home+" "+h+" - "+a+" "+m.away;
+document.getElementById('msg'+id).innerText="✅ You predicted: "+m.home+" "+h+" - "+a+" "+m.away;
 updateProfile();
 }
 
@@ -154,7 +150,7 @@ myPoints=total;
 myStreak=correct;
 localStorage.setItem('pikick_points',myPoints);
 localStorage.setItem('pikick_streak',myStreak);
-document.getElementById('calcResult').innerText="🎉 Ubonye "+total+" Points! Wagize neza "+correct+" / "+Object.keys(realResults).length;
+document.getElementById('calcResult').innerText="🎉 You got "+total+" Points! You got "+correct+" / "+Object.keys(realResults).length+" correct";
 updateProfile(); renderMatches(); renderBoard();
 }
 
@@ -162,11 +158,11 @@ function updateProfile(){
 document.getElementById('myPoints').innerText=myPoints;
 document.getElementById('myCount').innerText=myCount;
 document.getElementById('myStreak').innerText=myStreak;
-if(currentUser) document.getElementById('status').innerText="Murakaza neza, @"+currentUser+"!";
+if(currentUser) document.getElementById('status').innerText="Welcome, @"+currentUser+"!";
 }
 
 function renderBoard(){
-let name = currentUser||"Wewe (Guest)";
+let name = currentUser||"You (Guest)";
 let board = [{name:name,pts:myPoints},{name:"@kevin_foot",pts:12},{name:"@diane_rw",pts:9},{name:"@abraham_bi",pts:7},{name:"@eric_10",pts:5}];
 board.sort((a,b)=>b.pts-a.pts);
 let h="";
@@ -183,7 +179,7 @@ document.getElementById('tab-'+t).classList.remove('hidden');
 }
 
 async function loginPi(){
-document.getElementById("status").innerText="Tegereza gato...";
+document.getElementById("status").innerText="Please wait...";
 try{
 const auth=await Pi.authenticate(['username','payments'],()=>{});
 currentUser=auth.user.username;
@@ -192,13 +188,13 @@ updateProfile(); renderBoard();
 }catch(e){
 currentUser="Guest_"+Math.floor(Math.random()*1000);
 localStorage.setItem('pikick_user',currentUser);
-document.getElementById("status").innerText="Demo mode: @"+currentUser+" (Pi SDK ntikora hanze ya Pi Browser)";
+document.getElementById("status").innerText="Demo mode: @"+currentUser+" (Pi SDK only works inside Pi Browser)";
 updateProfile(); renderBoard();
 }
 }
 
 function resetAll(){
-if(!confirm("Urashaka gusiba byose?")) return;
+if(!confirm("Do you want to delete everything?")) return;
 localStorage.clear(); location.reload();
 }
 
