@@ -151,7 +151,12 @@ myStreak=correct;
 localStorage.setItem('pikick_points',myPoints);
 localStorage.setItem('pikick_streak',myStreak);
 document.getElementById('calcResult').innerText="🎉 You got "+total+" Points! You got "+correct+" / "+Object.keys(realResults).length+" correct";
-updateProfile(); renderMatches(); renderBoard();
+let adCount = parseInt(localStorage.getItem('pikick_ad_count')||'0')+1;
+localStorage.setItem('pikick_ad_count', adCount);
+if(adCount % 3 === 0){
+try{ Pi.Ads.showAd('interstitial').catch(()=>{}); }catch(e){}
+}
+  updateProfile(); renderMatches(); renderBoard();
 }
 
 function updateProfile(){
