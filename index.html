@@ -158,7 +158,28 @@ try{ Pi.Ads.showAd('interstitial').catch(()=>{}); }catch(e){}
 }
   updateProfile(); renderMatches(); renderBoard();
 }
-
+function claimDaily(){
+let last=localStorage.getItem('pikick_daily');
+let today=new Date().toDateString();
+if(last===today){alert('Wamaze gufata ya uyu munsi! Garuka ejo.');return;}
+localStorage.setItem('pikick_daily',today);
+myPoints+=50; localStorage.setItem('pikick_points',myPoints);
+alert('🎉 +50 Coins! Daily Reward!');
+updateProfile();
+}
+function shareApp(){
+let txt='Nkinire Pikick! Menya umupira, win Pi! https://pikick.vercel.app';
+if(navigator.share){navigator.share({text:txt});}else{navigator.clipboard.writeText(txt);alert('Link yakopowe! Sangiza incuti.');}
+myPoints+=20; localStorage.setItem('pikick_points',myPoints); updateProfile();
+}
+function watchAdForCoins(){
+try{ Pi.Ads.showAd('rewarded').then(()=>{myPoints+=100; localStorage.setItem('pikick_points',myPoints); alert('+100 Coins!'); updateProfile();}).catch(()=>{}); }catch(e){}
+}
+function buyPremium(){
+try{ Pi.createPayment({amount:1,memo:'Pikick Premium',metadata:{type:'premium'}},
+{onReadyForServerApproval:(id)=>{alert('Premium yakiriwe!'); myPoints+=5000; localStorage.setItem('pikick_points',myPoints); updateProfile();},
+onReadyForServerCompletion:()=>{}, onCancel:()=>{}, onError:()=>{}}); }catch(e){alert('Fungura muri Pi Browser');}
+}
 function updateProfile(){
 document.getElementById('myPoints').innerText=myPoints;
 document.getElementById('myCount').innerText=myCount;
