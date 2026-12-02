@@ -39,17 +39,17 @@ input,select,textarea{width:100%;padding:14px;border-radius:10px;border:none;mar
 <button class="connect" id="piBtn" type="button" onclick="connectPi()">🟣 Connect with Pi</button>
 </div>
 
-<div id="ticket" class="page"><div class="card"><h3>🎟️ Ticket - 6 Matches</h3><p>Exact = 3 pts | Winner = 1 pt</p>
-<div class="match"><b>Real Madrid</b><input class="score" value="0"> - <input class="score" value="0"><b>FC Barcelona</b></div>
-<div class="match"><b>Arsenal</b><input class="score" value="0"> - <input class="score" value="0"><b>Man City</b></div>
-<div class="match"><b>Sevilla</b><input class="score" value="0"> - <input class="score" value="0"><b>Celta Vigo</b></div>
-<div class="match"><b>Inter</b><input class="score" value="0"> - <input class="score" value="0"><b>AC Milan</b></div>
-<div class="match"><b>PSG</b><input class="score" value="0"> - <input class="score" value="0"><b>Marseille</b></div>
-<div class="match"><b>Man United</b><input class="score" value="0"> - <input class="score" value="0"><b>Liverpool</b></div>
+<div id="ticket" class="page"><div class="card"><h3>🎟️ Ticket - Today - 2 Dec 2026 - 6 Matches</h3><p>Exact = 3 pts | Winner = 1 pt</p>
+<div class="match"><b>Real Sociedad</b><input class="score" value="0"> - <input class="score" value="0"><b>Real Madrid</b></div>
+<div class="match"><b>Barcelona</b><input class="score" value="0"> - <input class="score" value="0"><b>Atletico Madrid</b></div>
+<div class="match"><b>Chelsea</b><input class="score" value="0"> - <input class="score" value="0"><b>Crystal Palace</b></div>
+<div class="match"><b>Liverpool</b><input class="score" value="0"> - <input class="score" value="0"><b>Sunderland</b></div>
+<div class="match"><b>Man City</b><input class="score" value="0"> - <input class="score" value="0"><b>Leeds United</b></div>
+<div class="match"><b>Newcastle</b><input class="score" value="0"> - <input class="score" value="0"><b>Man United</b></div>
 <p style="text-align:center;margin:8px">Total: <b>FREE</b> • Win up to <b>500 Pi</b></p>
 <a class="btn green" href="#home">✅ Submit Ticket - FREE</a></div></div>
 
-<div id="live" class="page"><div class="card"><h3>🔴 LIVE</h3><div class="match" style="border:2px solid #ff1744"><b>Arsenal<br>1</b><span style="background:#ff1744;padding:3px 8px;border-radius:10px;font-size:11px;font-weight:900">LIVE 78'</span><b>1<br>Man City</b></div><p style="text-align:center;color:#4caf50">Your prediction: 1-1 • 3 pts! ✅</p></div></div>
+<div id="live" class="page"><div class="card"><h3>🔴 LIVE - TODAY</h3><div class="match" style="border:2px solid #ff1744"><b>Man City<br>1</b><span style="background:#ff1744;padding:3px 8px;border-radius:10px;font-size:11px;font-weight:900">LIVE</span><b>1<br>Leeds</b></div><p style="text-align:center;color:#4caf50">Your prediction: 1-1 • 3 pts! ✅</p></div></div>
 
 <div id="talents" class="page">
 <div class="card" style="background:#fff;color:#000"><h3>🌟 Talents</h3>
@@ -75,7 +75,7 @@ input,select,textarea{width:100%;padding:14px;border-radius:10px;border:none;mar
 
 <div id="home" class="page">
 <div class="card"><h3>💰 Balance</h3><div class="bal">1,250 Pi</div><div class="row"><div class="mini">Wins<br><b>340 Pi</b></div><div class="mini">Donated ❤️<br><b>15 Pi</b></div></div><a class="btn green" href="#ticket">⚽ PLAY FOR FREE!</a></div>
-<div class="card"><h3>🏆 Prize Pool - This Week!</h3><div class="prize"><span>1st Place</span><b>500 Pi</b></div><div class="prize"><span>2nd Place</span><b>250 Pi</b></div><div class="prize"><span>3rd - 9th</span><b>100 Pi</b></div><div class="prize"><span>10th - 50th</span><b>50 Pi</b></div><div class="prize"><span>51st - 1000th</span><b>10 Pi</b></div><a class="btn yellow" href="#rules">See How To Win 🏆</a></div>
+<div class="card"><h3>🏆 Prize Pool - Today - 2 Dec!</h3><div class="prize"><span>1st Place</span><b>500 Pi</b></div><div class="prize"><span>2nd Place</span><b>250 Pi</b></div><div class="prize"><span>3rd - 9th</span><b>100 Pi</b></div><div class="prize"><span>10th - 50th</span><b>50 Pi</b></div><div class="prize"><span>51st - 1000th</span><b>10 Pi</b></div><a class="btn yellow" href="#rules">See How To Win 🏆</a></div>
 <div class="card"><h3>🏆 Leaderboard</h3><div class="lead"><span>1. Jean ⭐</span><b>45 pts</b></div><div class="lead"><span>2. Marie</span><b>38 pts</b></div><div class="lead"><span>3. You ✨</span><b>32 pts</b></div></div>
 </div>
 
@@ -89,7 +89,7 @@ input,select,textarea{width:100%;padding:14px;border-radius:10px;border:none;mar
 </div>
 
 <script>
-Pi.init({version:"2.0", sandbox:true});
+Pi.init({version:"2.0", sandbox:false});
 async function connectPi(){
   try{
     const auth = await Pi.authenticate(['username','payments'], function(p){});
