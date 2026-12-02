@@ -1,174 +1,92 @@
 <!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PiKick</title>
-<script src="https://sdk.minepi.com/pi-sdk.js"></script>
-<script>Pi.init({ version: "2.0", sandbox: true });</script>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PiKick - Predict • Win • Give</title>
 <style>
-* { margin:0; padding:0; box-sizing:border-box; font-family:Arial,sans-serif; }
-body { background:#f5f5f5; color:#222; padding-bottom:80px; }
-.header { background:linear-gradient(135deg,#ff00cc,#ff9900); color:white; text-align:center; padding:25px 15px 20px; border-radius:0 0 20px 20px; }
-.header h1 { font-size:38px; }
-.header p { font-weight:bold; font-size:15px; margin-top:5px; }
-.btn-collect { background:#ffd700; color:black; border:none; padding:12px 35px; border-radius:25px; font-weight:bold; font-size:18px; margin-top:15px; cursor:pointer; }
-.btn-pi { background:#7b2ff7; color:white; width:100%; padding:12px; border:none; border-radius:20px; font-weight:bold; margin-top:12px; cursor:pointer; font-size:15px; }
-.card { background:white; border-radius:15px; padding:15px; margin:12px; box-shadow:0 2px 8px rgba(0,0,0,0.08); }
-.balance { font-size:22px; font-weight:bold; }
-.sub { color:#666; font-size:14px; }
-.btn-wallet { background:#111; color:white; width:100%; padding:12px; border:none; border-radius:12px; font-weight:bold; margin-top:10px; cursor:pointer; }
-.btn-play { background:#00c853; color:black; width:100%; padding:13px; border:none; border-radius:12px; font-weight:bold; font-size:16px; margin-top:10px; cursor:pointer; }
-.btn-give { background:#ff4757; color:white; width:100%; padding:12px; border:none; border-radius:12px; font-weight:bold; margin-top:10px; cursor:pointer; }
-.free { background:#00c853; color:white; padding:3px 8px; border-radius:10px; font-size:12px; }
-.bottom { position:fixed; bottom:0; left:0; right:0; background:white; display:flex; justify-content:space-around; padding:10px 0; border-top:1px solid #ddd; }
-.bottom div { text-align:center; font-size:13px; font-weight:bold; cursor:pointer; }
-.bottom .active { color:#7b2ff7; }
-.game { background:#f9f9f9; border-radius:12px; padding:12px; margin:8px 0; }
-.predict { display:flex; gap:5px; margin-top:8px; }
-.predict button { flex:1; padding:8px; border:1px solid #ddd; border-radius:8px; background:white; font-weight:bold; cursor:pointer; }
-.predict button:hover { background:#7b2ff7; color:white; }
-.leader { display:flex; justify-content:space-between; padding:8px; border-bottom:1px solid #eee; }
-.child { background:#fff0f5; border-radius:12px; padding:12px; margin:8px 0; text-align:center; }
-.child img { width:70px; height:70px; border-radius:50%; background:#ddd; display:block; margin:0 auto 8px; }
-.tab { display:none; }
-.tab.active { display:block; }
-</style>
-</head>
-<body>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#0f0f23;color:#fff;padding-bottom:90px}
+.top{background:#1a1a2e;padding:14px;text-align:center;border-bottom:3px solid #FFD700}
+.top h1{font-size:22px}.top h1 span{color:#FFD700}
+.top .free{background:#FFD700;color:#000;display:inline-block;padding:4px 14px;border-radius:20px;font-weight:900;font-size:13px;margin:6px 0}
+.top p{font-size:12px;color:#ccc}
+.connect{width:92%;margin:12px auto;display:block;background:#a100f2;color:#fff;border:none;padding:14px;border-radius:12px;font-weight:900;font-size:16px;cursor:pointer}
+.connect.ok{background:#00c853}
+.page{display:none;padding:0 14px}.page.active{display:block}
+.card{background:#1e1e3a;border-radius:14px;padding:14px;margin:12px 0}
+.card h3{margin-bottom:10px}
+.bal{font-size:32px;color:#FFD700;font-weight:900;text-align:center}
+.row{display:flex;gap:10px;margin-top:10px}.mini{flex:1;background:#2a2a4a;border-radius:10px;padding:10px;text-align:center}.mini b{color:#FFD700;font-size:18px}
+.btn{width:100%;padding:14px;border:none;border-radius:12px;font-weight:900;font-size:16px;cursor:pointer;margin-top:10px}
+.green{background:#00c853;color:#fff}.yellow{background:#FFD700;color:#000}.purple{background:#a100f2;color:#fff}
+.match{background:#2a2a4a;border-radius:12px;padding:12px;margin:10px 0;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.match b{font-size:14px;flex:1;text-align:center}.score{width:48px;height:42px;text-align:center;font-size:20px;font-weight:900;border-radius:8px;border:none}
+.live{border:2px solid #ff1744}.liveTag{background:#ff1744;color:#fff;font-size:11px;padding:3px 8px;border-radius:10px;font-weight:900}
+.talent{background:#fff;color:#000;border-radius:14px;padding:12px;margin:12px 0;display:flex;gap:12px;align-items:center}
+.talent img{width:70px;height:70px;border-radius:50%;object-fit:cover;background:#ddd}
+.vote{background:#000;color:#fff;border:none;padding:10px 14px;border-radius:20px;font-weight:900;cursor:pointer}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:none;margin:6px 0;font-size:15px}
+.rule{background:#1e1e3a;border-radius:12px;padding:14px;margin:10px 0;line-height:1.6}.rule b{color:#FFD700}
+.lead{display:flex;justify-content:space-between;padding:10px;background:#2a2a4a;border-radius:10px;margin:6px 0}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#1a1a2e;display:flex;justify-content:space-around;padding:10px 0;border-top:2px solid #FFD700;z-index:99}
+.nav button{background:none;border:none;color:#aaa;font-size:12px;cursor:pointer}.nav button.on{color:#FFD700;font-weight:900}
+.prize{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #333}
+</style></head><body>
 
-<div class="header">
-<h1>⚽ PiKick</h1>
-<p>PREDICT.WIN PI.GIVE-WORLDWIDE 🌍🌐</p>
-<button class="btn-collect" onclick="alert('Collect 10 Pi!')">COLLECT Pi</button>
-<button class="btn-pi" onclick="loginPi()">🟣 Connect with Pi</button>
-<div id="pi-user" style="margin-top:8px;font-size:13px;"></div>
-</div>
+<div class="top"><h1>PiKick - Predict • Win • Give - <span>WORLDWIDE</span></h1><div class="free">PLAY FOR FREE - 18+ ONLY!</div><p>We help kids from EVERY country! 🌍❤️</p></div>
+<button id="piBtn" class="connect" onclick="connectPi()">◆ CONNECT WITH Pi</button>
 
-<div id="tab-home" class="tab active">
-<div class="card">
-<div class="balance">💰 Balance: 1,250 Pi</div>
-<div class="sub">Wins: 340 Pi • Donated: 15 Pi ❤️ • Streak: 4 Days 🔥</div>
-<button class="btn-wallet" onclick="showTab('wallet',null)">💰 My Wallet - Check Balance</button>
+<!-- HOME -->
+<div id="p-home" class="page active">
+<div class="card"><h3>💰 Balance</h3><div class="bal"><span id="bal">1,250</span> Pi</div><div class="row"><div class="mini">Wins<br><b>340 Pi</b></div><div class="mini">Donated ❤️<br><b>15 Pi</b></div></div><button class="btn green" onclick="go('ticket')">⚽ PLAY FOR FREE!</button></div>
+<div class="card"><h3>🏆 Prize Pool - This Week!</h3><div class="prize"><span>1st Place</span><b>500 Pi</b></div><div class="prize"><span>2nd Place</span><b>250 Pi</b></div><div class="prize"><span>3rd - 9th</span><b>100 Pi</b></div><div class="prize"><span>10th - 50th</span><b>50 Pi</b></div><div class="prize"><span>51st - 1000th</span><b>10 Pi</b></div><button class="btn yellow" onclick="go('rules')">See How To Win 🏆</button></div>
+<div class="card"><h3>🏆 Leaderboard</h3><div class="lead"><span>1. Jean ⭐</span><b>45 pts</b></div><div class="lead"><span>2. Marie</span><b>38 pts</b></div><div class="lead"><span>3. You ✨</span><b>32 pts</b></div></div>
 </div>
 
-<div class="card" style="background:#fff5f5;border:2px solid #ff4757;">
-<h3>❤️ GIVE - 5% Helps Children!</h3>
-<p><b>5% of your winnings go to help children!</b><br>When you win, 5% automatically helps talented children. You play, you win, you give!</p>
-<p style="margin-top:8px;">Total Given So Far: <b>1,240 Pi ❤️</b></p>
-<button class="btn-give" onclick="alert('Thank you for Giving!')">❤️ Give Extra - Help Children</button>
+<!-- LIVE -->
+<div id="p-live" class="page"><div class="card"><h3>🔴 LIVE</h3><div class="match live"><b>Arsenal<br>1</b><span class="liveTag">LIVE 78'</span><b>1<br>Man City</b></div><p style="text-align:center;color:#4caf50">Ihanura ryawe: 1-1 • 3 pts! ✅</p></div></div>
+
+<!-- TICKET 6 MATCHES -->
+<div id="p-ticket" class="page">
+<div class="card"><h3>🎟️ Ticket - Inkino 6</h3><p>Exact = 3 pts | Winner = 1 pt</p>
+<div id="matches"></div>
+<p style="text-align:center;margin:8px">Total: <b>10 Pi</b> • Win up to <b>500 Pi</b></p>
+<button class="btn green" onclick="submitTicket()">✅ Submit Ticket - 10 Pi</button><p id="ticketMsg" style="text-align:center;margin-top:8px;color:#FFD700"></p></div></div>
+
+<!-- TALENTS -->
+<div id="p-talents" class="page">
+<div class="card" style="background:#fff;color:#000"><h3>🌟 Talents</h3>
+<div class="talent"><img src="https://i.pravatar.cc/100?img=47"><div style="flex:1"><b>Aline, 11</b><br>🎤 Singer<br>⭐ <span id="v1">189</span> Votes</div><button class="vote" onclick="vote('v1')">Vote 1 Pi</button></div>
+<div class="talent"><img src="https://i.pravatar.cc/100?img=12"><div style="flex:1"><b>Daniel, 13</b><br>⚽ Goalkeeper<br>⭐ <span id="v2">156</span> Votes</div><button class="vote" onclick="vote('v2')">Vote 1 Pi</button></div></div>
+<div class="card"><h3>📤 Submit Talent</h3><input placeholder="Child Name"><input placeholder="Age - NO COUNTRY" type="number"><select><option>⚽ Football</option><option>🎤 Singing</option><option>💃 Dancing</option><option>🎨 Art</option></select><textarea placeholder="Tell us about the talent..."></textarea><button class="btn yellow">Submit Talent ⭐</button></div>
 </div>
 
-<div class="card">
-<h3>🎉 PLAY FOR FREE! <span class="free">FREE</span></h3>
-<p>No Pay! Just Predict & Win! • 18+ Only</p>
-<button class="btn-play" onclick="showTab('live',null)">Play For Free Now ⚽</button>
+<!-- WALLET -->
+<div id="p-wallet" class="page"><div class="card"><h3>💳 Wallet</h3><div class="bal"><span id="bal2">1,250</span> Pi</div><p style="text-align:center;margin:10px">Withdrawal - NO MINIMUM! Withdraw ALL anytime. Takes 24h. Use real Pi Wallet.</p><input id="wd" placeholder="Amount Pi - ex: 10"><button class="btn green" onclick="withdraw()">Withdraw</button><p id="wdMsg" style="text-align:center;margin-top:8px"></p></div></div>
+
+<!-- RULES -->
+<div id="p-rules" class="page">
+<div class="card"><h3>📜 How To Play & How To Win!</h3></div>
+<div class="rule"><b>1. How To Play</b><br>Step 1: Go to Ticket<br>Step 2: Predict score for 6 matches<br>Step 3: Pay 10 Pi<br>Step 4: Wait for matches to finish. That's it!</div>
+<div class="rule"><b>2. How To Win Points</b><br>Exact Score = 3 Points ✅<br>Correct Winner or Draw = 1 Point<br>Wrong = 0 Points<br><br>Example: You predict 2-1, real 2-1 = 3 pts! You predict 2-1, real 3-1 = 1 pt!</div>
+<div class="rule"><b>🏆 PRIZES - TOP 1000 WIN!</b><br>1st Place: 500 Pi<br>2nd Place: 250 Pi<br>3rd to 9th: 100 Pi each<br>10th to 50th: 50 Pi<br>51st to 1000th: 10 Pi</div>
+<div class="rule"><b>3. 💰 Withdrawal - NO MINIMUM!</b><br>Playing is FREE! NO minimum withdrawal! Withdraw ALL anytime - 1 Pi, 10 Pi, 1000 Pi - All yours! Takes 24h. Use real Pi Wallet.</div>
+<div class="rule"><b>4. ❤️ Donation - 5% For Kids</b><br>5% of EVERY win goes to help kids from EVERY country!</div>
+<div class="rule"><b>5. 🌟 Talents - Be Honest</b><br>Submit only real kids. Put real Name, Age and Country. Fake talents will be removed.</div>
+<div class="rule"><b>6. 🚫 Fair Play - No Cheating!</b><br>1 Account = 1 Person. No multiple accounts. No bots. No insulting. Cheaters = Banned Forever!</div>
+<div class="rule"><b>7. 🔞 Age Rule</b><br>You must be 13+ to play. Kids under 13 can only join Talents with parent permission.</div>
+<div class="rule"><b>8. ⚽ Matches</b><br>Predictions close 5 minutes before match starts.</div>
 </div>
 
-<div class="card">
-<h3>🏆 Prize Pool - This Week!</h3>
-<p>🥇 1st: <b>500 Pi</b></p>
-<p>🥈 2nd: <b>300 Pi</b></p>
-<p>🥉 3rd: <b>200 Pi</b></p>
-<p style="font-size:13px;color:#666;margin-top:5px;">5% of Prize Pool goes to Children ❤️</p>
-</div>
-
-<div class="card">
-<h3>🎲 6 FREE Prediction Games - Today!</h3>
-<p style="color:#666;font-size:13px;">Tomboza KUBUNTU - Watsinda Uronka Pi!</p>
-<div class="game"><b>1. Real Madrid vs Barcelona</b><div class="predict"><button onclick="predict(this,'Real Win')">Home Win</button><button onclick="predict(this,'Draw')">Draw</button><button onclick="predict(this,'Away Win')">Away Win</button></div></div>
-<div class="game"><b>2. Man City vs Arsenal</b><div class="predict"><button onclick="predict(this,'Home Win')">Home Win</button><button onclick="predict(this,'Draw')">Draw</button><button onclick="predict(this,'Away Win')">Away Win</button></div></div>
-<div class="game"><b>3. Liverpool vs Chelsea</b><div class="predict"><button onclick="predict(this,'Home Win')">Home Win</button><button onclick="predict(this,'Draw')">Draw</button><button onclick="predict(this,'Away Win')">Away Win</button></div></div>
-<div class="game"><b>4. PSG vs Marseille</b><div class="predict"><button onclick="predict(this,'Home Win')">Home Win</button><button onclick="predict(this,'Draw')">Draw</button><button onclick="predict(this,'Away Win')">Away Win</button></div></div>
-<div class="game"><b>5. Inter vs AC Milan</b><div class="predict"><button onclick="predict(this,'Home Win')">Home Win</button><button onclick="predict(this,'Draw')">Draw</button><button onclick="predict(this,'Away Win')">Away Win</button></div></div>
-<div class="game"><b>6. Bayern vs Dortmund</b><div class="predict"><button onclick="predict(this,'Home Win')">Home Win</button><button onclick="predict(this,'Draw')">Draw</button><button onclick="predict(this,'Away Win')">Away Win</button></div></div>
-</div>
-</div>
-
-<div id="tab-live" class="tab">
-<div class="card">
-<h3>⚽ Live Matches</h3>
-<div class="game"><b>Real Madrid vs Barcelona - <span style="color:red;">LIVE 2-1</span></b></div>
-<div class="game"><b>Man City vs Arsenal - Today 21:00</b></div>
-<div class="game"><b>Liverpool vs Chelsea - Tomorrow</b></div>
-</div>
-</div>
-
-<div id="tab-ticket" class="tab">
-<div class="card">
-<h3>🎫 My Tickets</h3>
-<p>Ticket #1234 - Real Madrid Win - 100 Pi</p>
-<p>Ticket #1235 - Draw - 50 Pi</p>
-<div id="my-picks" style="margin-top:10px;"></div>
-</div>
-</div>
-
-<div id="tab-talents" class="tab">
-<div class="card">
-<h3>⭐ Talents - Gifted Children</h3>
-<p style="color:#666;font-size:13px;">Help talented children shine! 5% of winnings support them.</p>
-<div class="child"><div style="font-size:40px;">👦</div><b>Child 1 - Football Talent</b><p>Age 10 - Burundi • Needs: Boots & Ball</p><button class="btn-give" onclick="alert('Gift Sent!')">🎁 Send Gift</button></div>
-<div class="child"><div style="font-size:40px;">👧</div><b>Child 2 - Singing Talent</b><p>Age 9 - Burundi • Needs: School Fees</p><button class="btn-give" onclick="alert('Gift Sent!')">🎁 Send Gift</button></div>
-<div class="child"><div style="font-size:40px;">👦</div><b>Child 3 - Drawing Talent</b><p>Age 11 - Burundi • Needs: Drawing Kit</p><button class="btn-give" onclick="alert('Gift Sent!')">🎁 Send Gift</button></div>
-<div class="leader"><span>Top Giver: @john_pi</span><span>120 Pi ❤️</span></div>
-</div>
-<div class="card">
-<h3>🏆 Leaderboard</h3>
-<div class="leader"><span>1. @john_pi</span><span>5,200 Pi</span></div>
-<div class="leader"><span>2. @sarah_pi</span><span>4,800 Pi</span></div>
-<div class="leader"><span>3. @mike_pi</span><span>4,100 Pi</span></div>
-</div>
-</div>
-
-<div id="tab-wallet" class="tab">
-<div class="card">
-<h3>💰 My Wallet</h3>
-<div class="balance">Balance: 1,250 Pi</div>
-<p style="margin-top:10px;">Wins: 340 Pi<br>Donated: 15 Pi ❤️ (5% of winnings)<br>Streak: 4 Days 🔥</p>
-<button class="btn-wallet">Deposit</button>
-<button class="btn-wallet" style="background:#ff4757;">Withdraw</button>
-</div>
-</div>
-
-<div id="tab-rules" class="tab">
-<div class="card">
-<h3>📜 Rules</h3>
-<p>1. Predict 6 FREE Games Every Day - No Pay!<br><br>2. If you predict correctly, you win Pi.<br><br>3. <b>5% of your winnings go to help talented children.</b><br><br>4. Play For Free - 18+ Only.<br><br>5. COLLECT Pi every day to increase your balance.<br><br>6. Be fair - No cheating, One account per person.<br><br>7. Winners are paid every week from Prize Pool.</p>
-</div>
-</div>
-
-<div class="bottom">
-<div class="active" onclick="showTab('home',this)">🏠<br>Home</div>
-<div onclick="showTab('live',this)">🔴<br>Live</div>
-<div onclick="showTab('ticket',this)">🎫<br>Ticket</div>
-<div onclick="showTab('talents',this)">⭐<br>Talents</div>
-<div onclick="showTab('wallet',this)">💰<br>Wallet</div>
-<div onclick="showTab('rules',this)">📜<br>Rules</div>
+<div class="nav">
+<button class="on" onclick="go('home',this)">🏠<br>Home</button>
+<button onclick="go('live',this)">🔴<br>Live</button>
+<button onclick="go('ticket',this)">🎟️<br>Ticket</button>
+<button onclick="go('talents',this)">🌟<br>Talents</button>
+<button onclick="go('wallet',this)">💳<br>Wallet</button>
+<button onclick="go('rules',this)">📜<br>Rules</button>
 </div>
 
 <script>
-async function loginPi(){
-  try{
-    const auth = await Pi.authenticate(['username','payments'], onIncompletePaymentFound);
-    document.getElementById('pi-user').innerHTML = 'Welcome @' + auth.user.username + ' ✅';
-  }catch(e){ alert('Open in Pi Browser to Connect!'); }
-}
-function onIncompletePaymentFound(p){ console.log(p); }
-function showTab(tab, el){
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-  document.getElementById('tab-'+tab).classList.add('active');
-  if(el){
-    document.querySelectorAll('.bottom div').forEach(d=>d.classList.remove('active'));
-    el.classList.add('active');
-  }
-  window.scrollTo(0,0);
-}
-function predict(btn, choice){
-  btn.style.background='#7b2ff7'; btn.style.color='white';
-  document.getElementById('my-picks').innerHTML += '<p>✅ You predicted: '+choice+'</p>';
-  alert('Prediction Saved: ' + choice + ' - FREE!');
-}
-</script>
-
-</body>
-</html>
+let games=[["Real Madrid","FC Barcelona"],["Arsenal","Man City"],["Sevilla","Celta Vigo"],["Inter","AC Milan"],["PSG","Marseille"],["Man United","Liverpool"]];
+let m=document.getElementById('matches');
+games.forEach((g,i)=>{m.innerHTML+=`<div class="match"><b>${g[0]}</b><input class="score" id="h${i}" value="0"> - <input class="score" id="a${i}" value="0"><b>${g[1]}</b></div>`});
+function go(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('p-'+id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('
