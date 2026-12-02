@@ -1,14 +1,16 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PiKick</title>
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:#0f0f23;color:#fff;padding-bottom:110px}
 .top{background:#1a1a2e;padding:14px;text-align:center;border-bottom:3px solid #FFD700}
-<h1 style="font-size:17px;white-space:nowrap;">PiKick - Predict • Win • Give - <span style="color:#FFD700;">WORLDWIDE</span></h1>
+.top h1{font-size:17px;white-space:nowrap}
+.top h1 span{color:#FFD700}
 .top .free{background:#FFD700;color:#000;display:inline-block;padding:4px 14px;border-radius:20px;font-weight:900;font-size:13px;margin:6px 0}
 .top p{font-size:12px;color:#ccc}
-.connect{display:block;width:92%;margin:12px auto;background:#a100f2;color:#fff;text-align:center;padding:16px;border-radius:12px;font-weight:900;font-size:16px;text-decoration:none}
+.connect{display:block;width:92%;margin:12px auto;background:#a100f2;color:#fff;text-align:center;padding:16px;border-radius:12px;font-weight:900;font-size:16px;border:none;cursor:pointer}
 .page{display:none;padding:0 14px}
 .page:target{display:block}
 #home{display:block}
@@ -32,7 +34,7 @@ input,select,textarea{width:100%;padding:14px;border-radius:10px;border:none;mar
 </style></head><body>
 
 <div class="top"><h1>PiKick - Predict • Win • Give - <span>WORLDWIDE</span></h1><div class="free">PLAY FOR FREE - 18+ ONLY!</div><p>We help kids from EVERY country! 🌍❤️</p></div>
-<a class="connect" href="#home">◆ CONNECT WITH Pi</a>
+<button class="connect" id="piBtn" type="button" onclick="connectPi()">◆ CONNECT WITH Pi</button>
 
 <div id="ticket" class="page"><div class="card"><h3>🎟️ Ticket - 6 Matches</h3><p>Exact = 3 pts | Winner = 1 pt</p>
 <div class="match"><b>Real Madrid</b><input class="score" value="0"> - <input class="score" value="0"><b>FC Barcelona</b></div>
@@ -83,4 +85,14 @@ input,select,textarea{width:100%;padding:14px;border-radius:10px;border:none;mar
 <a href="#rules">📜<br>Rules</a>
 </div>
 
+<script>
+Pi.init({version:"2.0", sandbox:true});
+async function connectPi(){
+  try{
+    const auth = await Pi.authenticate(['username','payments'], function(p){});
+    document.getElementById('piBtn').textContent = '✅ Connected - @' + auth.user.username;
+    alert('Connected! Karibu @' + auth.user.username);
+  }catch(e){ alert('Ntiwakoranye - Gerageza kongera'); }
+}
+</script>
 </body></html>
