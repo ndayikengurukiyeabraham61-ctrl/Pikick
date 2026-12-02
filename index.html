@@ -19,12 +19,18 @@ body { background:#f5f5f5; color:#222; padding-bottom:80px; }
 .sub { color:#666; font-size:14px; }
 .btn-wallet { background:#111; color:white; width:100%; padding:12px; border:none; border-radius:12px; font-weight:bold; margin-top:10px; cursor:pointer; }
 .btn-play { background:#00c853; color:black; width:100%; padding:13px; border:none; border-radius:12px; font-weight:bold; font-size:16px; margin-top:10px; cursor:pointer; }
+.btn-give { background:#ff4757; color:white; width:100%; padding:12px; border:none; border-radius:12px; font-weight:bold; margin-top:10px; cursor:pointer; }
 .free { background:#00c853; color:white; padding:3px 8px; border-radius:10px; font-size:12px; }
 .bottom { position:fixed; bottom:0; left:0; right:0; background:white; display:flex; justify-content:space-around; padding:10px 0; border-top:1px solid #ddd; }
 .bottom div { text-align:center; font-size:13px; font-weight:bold; cursor:pointer; }
 .bottom .active { color:#7b2ff7; }
-.match { display:flex; justify-content:space-between; padding:10px; background:#f9f9f9; border-radius:10px; margin:5px 0; }
+.game { background:#f9f9f9; border-radius:12px; padding:12px; margin:8px 0; }
+.predict { display:flex; gap:5px; margin-top:8px; }
+.predict button { flex:1; padding:8px; border:1px solid #ddd; border-radius:8px; background:white; font-weight:bold; cursor:pointer; }
+.predict button:hover { background:#7b2ff7; color:white; }
 .leader { display:flex; justify-content:space-between; padding:8px; border-bottom:1px solid #eee; }
+.child { background:#fff0f5; border-radius:12px; padding:12px; margin:8px 0; text-align:center; }
+.child img { width:70px; height:70px; border-radius:50%; background:#ddd; display:block; margin:0 auto 8px; }
 .tab { display:none; }
 .tab.active { display:block; }
 </style>
@@ -45,25 +51,46 @@ body { background:#f5f5f5; color:#222; padding-bottom:80px; }
 <div class="sub">Wins: 340 Pi • Donated: 15 Pi ❤️ • Streak: 4 Days 🔥</div>
 <button class="btn-wallet" onclick="showTab('wallet',null)">💰 My Wallet - Check Balance</button>
 </div>
+
+<div class="card" style="background:#fff5f5;border:2px solid #ff4757;">
+<h3>❤️ GIVE - 5% Helps Children!</h3>
+<p><b>5% of your winnings go to help children!</b><br>When you win, 5% automatically helps talented children. You play, you win, you give!</p>
+<p style="margin-top:8px;">Total Given So Far: <b>1,240 Pi ❤️</b></p>
+<button class="btn-give" onclick="alert('Thank you for Giving!')">❤️ Give Extra - Help Children</button>
+</div>
+
 <div class="card">
 <h3>🎉 PLAY FOR FREE! <span class="free">FREE</span></h3>
 <p>No Pay! Just Predict & Win! • 18+ Only</p>
-<button class="btn-play">Play For Free Now ⚽</button>
+<button class="btn-play" onclick="showTab('live',null)">Play For Free Now ⚽</button>
 </div>
+
 <div class="card">
 <h3>🏆 Prize Pool - This Week!</h3>
 <p>🥇 1st: <b>500 Pi</b></p>
 <p>🥈 2nd: <b>300 Pi</b></p>
 <p>🥉 3rd: <b>200 Pi</b></p>
+<p style="font-size:13px;color:#666;margin-top:5px;">5% of Prize Pool goes to Children ❤️</p>
+</div>
+
+<div class="card">
+<h3>🎲 6 FREE Prediction Games - Today!</h3>
+<p style="color:#666;font-size:13px;">Tomboza KUBUNTU - Watsinda Uronka Pi!</p>
+<div class="game"><b>1. Real Madrid vs Barcelona</b><div class="predict"><button onclick="predict(this,'Real Win')">Home Win</button><button onclick="predict(this,'Draw')">Draw</button><button onclick="predict(this,'Away Win')">Away Win</button></div></div>
+<div class="game"><b>2. Man City vs Arsenal</b><div class="predict"><button onclick="predict(this,'Home Win')">Home Win</button><button onclick="predict(this,'Draw')">Draw</button><button onclick="predict(this,'Away Win')">Away Win</button></div></div>
+<div class="game"><b>3. Liverpool vs Chelsea</b><div class="predict"><button onclick="predict(this,'Home Win')">Home Win</button><button onclick="predict(this,'Draw')">Draw</button><button onclick="predict(this,'Away Win')">Away Win</button></div></div>
+<div class="game"><b>4. PSG vs Marseille</b><div class="predict"><button onclick="predict(this,'Home Win')">Home Win</button><button onclick="predict(this,'Draw')">Draw</button><button onclick="predict(this,'Away Win')">Away Win</button></div></div>
+<div class="game"><b>5. Inter vs AC Milan</b><div class="predict"><button onclick="predict(this,'Home Win')">Home Win</button><button onclick="predict(this,'Draw')">Draw</button><button onclick="predict(this,'Away Win')">Away Win</button></div></div>
+<div class="game"><b>6. Bayern vs Dortmund</b><div class="predict"><button onclick="predict(this,'Home Win')">Home Win</button><button onclick="predict(this,'Draw')">Draw</button><button onclick="predict(this,'Away Win')">Away Win</button></div></div>
 </div>
 </div>
 
 <div id="tab-live" class="tab">
 <div class="card">
 <h3>⚽ Live Matches</h3>
-<div class="match"><span>Real Madrid vs Barcelona</span><span style="color:red;font-weight:bold;">● LIVE 2-1</span></div>
-<div class="match"><span>Man City vs Arsenal</span><span>Today 21:00</span></div>
-<div class="match"><span>Liverpool vs Chelsea</span><span>Tomorrow</span></div>
+<div class="game"><b>Real Madrid vs Barcelona - <span style="color:red;">LIVE 2-1</span></b></div>
+<div class="game"><b>Man City vs Arsenal - Today 21:00</b></div>
+<div class="game"><b>Liverpool vs Chelsea - Tomorrow</b></div>
 </div>
 </div>
 
@@ -72,13 +99,21 @@ body { background:#f5f5f5; color:#222; padding-bottom:80px; }
 <h3>🎫 My Tickets</h3>
 <p>Ticket #1234 - Real Madrid Win - 100 Pi</p>
 <p>Ticket #1235 - Draw - 50 Pi</p>
-<button class="btn-play" style="margin-top:10px;">Create Ticket - 10 Pi</button>
+<div id="my-picks" style="margin-top:10px;"></div>
 </div>
 </div>
 
 <div id="tab-talents" class="tab">
 <div class="card">
-<h3>⭐ Talents / Leaderboard</h3>
+<h3>⭐ Talents - Gifted Children</h3>
+<p style="color:#666;font-size:13px;">Help talented children shine! 5% of winnings support them.</p>
+<div class="child"><div style="font-size:40px;">👦</div><b>Child 1 - Football Talent</b><p>Age 10 - Burundi • Needs: Boots & Ball</p><button class="btn-give" onclick="alert('Gift Sent!')">🎁 Send Gift</button></div>
+<div class="child"><div style="font-size:40px;">👧</div><b>Child 2 - Singing Talent</b><p>Age 9 - Burundi • Needs: School Fees</p><button class="btn-give" onclick="alert('Gift Sent!')">🎁 Send Gift</button></div>
+<div class="child"><div style="font-size:40px;">👦</div><b>Child 3 - Drawing Talent</b><p>Age 11 - Burundi • Needs: Drawing Kit</p><button class="btn-give" onclick="alert('Gift Sent!')">🎁 Send Gift</button></div>
+<div class="leader"><span>Top Giver: @john_pi</span><span>120 Pi ❤️</span></div>
+</div>
+<div class="card">
+<h3>🏆 Leaderboard</h3>
 <div class="leader"><span>1. @john_pi</span><span>5,200 Pi</span></div>
 <div class="leader"><span>2. @sarah_pi</span><span>4,800 Pi</span></div>
 <div class="leader"><span>3. @mike_pi</span><span>4,100 Pi</span></div>
@@ -89,7 +124,7 @@ body { background:#f5f5f5; color:#222; padding-bottom:80px; }
 <div class="card">
 <h3>💰 My Wallet</h3>
 <div class="balance">Balance: 1,250 Pi</div>
-<p style="margin-top:10px;">Wins: 340 Pi<br>Donated: 15 Pi ❤️<br>Streak: 4 Days 🔥</p>
+<p style="margin-top:10px;">Wins: 340 Pi<br>Donated: 15 Pi ❤️ (5% of winnings)<br>Streak: 4 Days 🔥</p>
 <button class="btn-wallet">Deposit</button>
 <button class="btn-wallet" style="background:#ff4757;">Withdraw</button>
 </div>
@@ -98,7 +133,7 @@ body { background:#f5f5f5; color:#222; padding-bottom:80px; }
 <div id="tab-rules" class="tab">
 <div class="card">
 <h3>📜 Rules</h3>
-<p>1. Predict correctly to win Pi.<br>2. Play for Free every day.<br>3. 18+ Only.<br>4. Be fair, no cheating.</p>
+<p>1. Predict 6 FREE Games Every Day - No Pay!<br><br>2. If you predict correctly, you win Pi.<br><br>3. <b>5% of your winnings go to help talented children.</b><br><br>4. Play For Free - 18+ Only.<br><br>5. COLLECT Pi every day to increase your balance.<br><br>6. Be fair - No cheating, One account per person.<br><br>7. Winners are paid every week from Prize Pool.</p>
 </div>
 </div>
 
@@ -127,6 +162,11 @@ function showTab(tab, el){
     el.classList.add('active');
   }
   window.scrollTo(0,0);
+}
+function predict(btn, choice){
+  btn.style.background='#7b2ff7'; btn.style.color='white';
+  document.getElementById('my-picks').innerHTML += '<p>✅ You predicted: '+choice+'</p>';
+  alert('Prediction Saved: ' + choice + ' - FREE!');
 }
 </script>
 
