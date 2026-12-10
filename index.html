@@ -1,101 +1,140 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PiKick</title>
-<script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#0f0f23;color:#fff;padding-bottom:110px}
-.top{background:linear-gradient(135deg,#ff00a8,#ff5e00,#ff8a00);padding:20px 14px 18px;text-align:center}
-.top h1{font-size:34px;color:#fff;font-weight:900;letter-spacing:1px}
-.top .sub{font-size:15px;color:#fff;font-weight:700;margin:6px 0 14px;white-space:nowrap}
-.collect{display:block;width:72%;margin:0 auto 10px;background:#FFD700;color:#000;text-align:center;padding:13px;border-radius:30px;font-weight:900;font-size:19px;border:none;cursor:pointer}
-.connect{display:block;width:92%;margin:0 auto;background:#7b2ff7;color:#fff;text-align:center;padding:14px;border-radius:12px;font-weight:900;font-size:16px;border:none;cursor:pointer}
-.page{display:none;padding:0 14px}
-.page:target{display:block}
-#home{display:block}
-.page:target ~ #home{display:none}
-.card{background:#1e1e3a;border-radius:14px;padding:14px;margin:12px 0}
-.bal{font-size:32px;color:#FFD700;font-weight:900;text-align:center}
-.row{display:flex;gap:10px;margin-top:10px}.mini{flex:1;background:#2a2a4a;border-radius:10px;padding:10px;text-align:center}.mini b{color:#FFD700}
-.btn{display:block;width:100%;padding:16px;border-radius:12px;font-weight:900;font-size:16px;margin-top:10px;text-align:center;text-decoration:none;color:#fff}
-.green{background:#00c853}.yellow{background:#FFD700;color:#000}
-.match{background:#2a2a4a;border-radius:12px;padding:12px;margin:10px 0;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.match b{font-size:14px;flex:1;text-align:center}.score{width:52px;height:48px;text-align:center;font-size:22px;font-weight:900;border-radius:8px;border:none}
-.talent{background:#fff;color:#000;border-radius:14px;padding:12px;margin:12px 0;display:flex;gap:12px;align-items:center}
-.talent img{width:70px;height:70px;border-radius:50%;background:#ddd}
-.vote{background:#000;color:#fff;padding:14px;border-radius:20px;font-weight:900;text-decoration:none}
-input,select,textarea{width:100%;padding:14px;border-radius:10px;border:none;margin:6px 0;font-size:15px}
-.rule{background:#1e1e3a;border-radius:12px;padding:14px;margin:10px 0;line-height:1.6}.rule b{color:#FFD700}
-.lead{display:flex;justify-content:space-between;padding:12px;background:#2a2a4a;border-radius:10px;margin:6px 0}
-.prize{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #333}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#1a1a2e;display:flex;justify-content:space-around;padding:6px 0 10px;border-top:2px solid #FFD700;z-index:9999}
-.nav a{background:#2a2a4a;color:#fff;font-size:13px;padding:12px 6px;border-radius:10px;min-width:52px;min-height:54px;text-align:center;text-decoration:none;display:block}
-</style></head><body>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
+  body{background:#0f0f1a;color:white}
+  header{display:flex;justify-content:space-between;align-items:center;padding:15px;background:#1a1a2e}
+  .logo{font-size:22px;font-weight:bold;color:#f5c518}
+  .menu-btn{font-size:26px;background:none;border:none;color:white;cursor:pointer}
+  .sidebar{position:fixed;top:0;right:-260px;width:260px;height:100%;background:#1a1a2e;transition:0.3s;padding:20px;z-index:100}
+  .sidebar.open{right:0}
+  .sidebar h3{color:#f5c518;margin-bottom:20px}
+  .sidebar a{display:block;padding:12px;color:white;text-decoration:none;border-bottom:1px solid #333}
+  .sidebar a:hover{background:#2a2a44}
+  .close{position:absolute;top:10px;right:15px;font-size:22px;cursor:pointer}
+  .overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);display:none;z-index:90}
+  .overlay.show{display:block}
+  .content{padding:20px;text-align:center}
+  .card{background:#1e1e35;padding:20px;border-radius:12px;margin:10px 0;text-align:left}
+  select, input{width:100%;padding:10px;margin-top:10px;border-radius:8px;border:none}
+  button{padding:10px 20px;border:none;border-radius:8px;background:#f5c518;font-weight:bold;cursor:pointer;margin-top:10px}
+  .search-bar{display:flex;gap:8px;margin-bottom:15px}
+  .search-bar input{flex:1}
+  .search-bar button{margin-top:10px}
+</style>
+</head>
+<body>
 
-<div class="top">
-<h1>⚽ PiKick</h1>
-<div class="sub">PREDICT. WIN PI. GIVE - WORLDWIDE 🌍🌐</div>
-<button class="collect" type="button" onclick="alert('Collect Pi - 10 Pi yawe yongewe!')">COLLECT Pi</button>
-<button class="connect" id="piBtn" type="button" onclick="connectPi()">🟣 Connect with Pi</button>
+<header>
+  <div class="logo">⚽ PiKick</div>
+  <button class="menu-btn" onclick="openMenu()">☰</button>
+</header>
+
+<div class="overlay" id="overlay" onclick="closeMenu()"></div>
+
+<div class="sidebar" id="sidebar">
+  <span class="close" onclick="closeMenu()">✖</span>
+  <h3>Menu</h3>
+  <a href="#" onclick="showSection('home')">🏠 Home</a>
+  <a href="#" onclick="showSection('search')">🔍 Search</a>
+  <a href="#" onclick="showSection('history')">📜 History</a>
+  <a href="#" onclick="showSection('settings')">⚙️ Settings</a>
+  <a href="#" onclick="showSection('language')">🌍 Languages</a>
+  <a href="#" onclick="showSection('sound')">🔊 Sound</a>
+  <a href="#" onclick="showSection('profile')">👤 Profile</a>
+  <a href="#" onclick="logout()">🚪 Logout</a>
 </div>
 
-<div id="ticket" class="page"><div class="card"><h3>🎟️ Ticket - Today - 2 Dec 2026 - 6 Matches</h3><p>Exact = 3 pts | Winner = 1 pt</p>
-<div class="match"><b>Real Sociedad</b><input class="score" value="0"> - <input class="score" value="0"><b>Real Madrid</b></div>
-<div class="match"><b>Barcelona</b><input class="score" value="0"> - <input class="score" value="0"><b>Atletico Madrid</b></div>
-<div class="match"><b>Chelsea</b><input class="score" value="0"> - <input class="score" value="0"><b>Crystal Palace</b></div>
-<div class="match"><b>Liverpool</b><input class="score" value="0"> - <input class="score" value="0"><b>Sunderland</b></div>
-<div class="match"><b>Man City</b><input class="score" value="0"> - <input class="score" value="0"><b>Leeds United</b></div>
-<div class="match"><b>Newcastle</b><input class="score" value="0"> - <input class="score" value="0"><b>Man United</b></div>
-<p style="text-align:center;margin:8px">Total: <b>FREE</b> • Win up to <b>500 Pi</b></p>
-<a class="btn green" href="#home">✅ Submit Ticket - FREE</a></div></div>
+<div class="content">
+  <div id="home">
+    <h2>Welcome to PiKick!</h2>
+    <div class="card"><h3>⚽ Play PiKick</h3><p>Tap to play!</p><button onclick="playGame('PiKick Classic')">PLAY NOW</button></div>
+    <div class="card"><h3>🏆 PiKick Tournament</h3><p>Win Pi rewards!</p><button onclick="playGame('PiKick Tournament')">PLAY</button></div>
+    <div class="card"><h3>⚡ PiKick Quick</h3><p>Fast game!</p><button onclick="playGame('PiKick Quick')">PLAY</button></div>
+  </div>
 
-<div id="live" class="page"><div class="card"><h3>🔴 LIVE - TODAY</h3><div class="match" style="border:2px solid #ff1744"><b>Man City<br>1</b><span style="background:#ff1744;padding:3px 8px;border-radius:10px;font-size:11px;font-weight:900">LIVE</span><b>1<br>Leeds</b></div><p style="text-align:center;color:#4caf50">Your prediction: 1-1 • 3 pts! ✅</p></div></div>
+  <!-- SEARCH -->
+  <div id="search" style="display:none">
+    <h2>🔍 Search</h2>
+    <div class="search-bar">
+      <input id="searchInput" placeholder="Search games..." onkeyup="doSearch()">
+      <button onclick="doSearch()">Search</button>
+    </div>
+    <div id="searchResults">
+      <div class="card" data-name="PiKick Classic"><h3>⚽ PiKick Classic</h3><button onclick="playGame('PiKick Classic')">PLAY</button></div>
+      <div class="card" data-name="PiKick Tournament"><h3>🏆 PiKick Tournament</h3><button onclick="playGame('PiKick Tournament')">PLAY</button></div>
+      <div class="card" data-name="PiKick Quick"><h3>⚡ PiKick Quick</h3><button onclick="playGame('PiKick Quick')">PLAY</button></div>
+    </div>
+  </div>
 
-<div id="talents" class="page">
-<div class="card" style="background:#fff;color:#000"><h3>🌟 Talents</h3>
-<div class="talent"><img src="https://i.pravatar.cc/100?img=47"><div style="flex:1"><b>Aline, 11</b><br>🎤 Singer<br>⭐ 189 Votes</div><a class="vote" href="#talents">Vote 1 Pi</a></div>
-<div class="talent"><img src="https://i.pravatar.cc/100?img=12"><div style="flex:1"><b>Daniel, 13</b><br>⚽ Goalkeeper<br>⭐ 156 Votes</div><a class="vote" href="#talents">Vote 1 Pi</a></div></div>
-<div class="card"><h3>📤 Submit Talent</h3><input placeholder="Child Name"><input placeholder="Age" type="number"><input placeholder="Country where talent was found"><select><option>⚽ Football</option><option>🎤 Singing</option><option>💃 Dancing</option><option>🎨 Art</option></select><textarea placeholder="Tell us about the talent..."></textarea><a class="btn yellow" href="#talents">Submit Talent ⭐</a></div>
-</div>
+  <!-- HISTORY -->
+  <div id="history" style="display:none">
+    <h2>📜 History - Your Played Games</h2>
+    <div id="historyList"><p>No games played yet.</p></div>
+    <button onclick="clearHistory()" style="background:#ff4444;color:white">Clear History</button>
+  </div>
 
-<div id="wallet" class="page"><div class="card"><h3>💳 Wallet</h3><div class="bal">1,250 Pi</div><p style="text-align:center;margin:10px">Withdrawal - NO MINIMUM! Withdraw ALL anytime. Takes 24h. Use real Pi Wallet.</p><input placeholder="Amount Pi - ex: 10"><a class="btn green" href="#wallet">Withdraw</a></div></div>
+  <div id="settings" style="display:none">
+    <h2>⚙️ Settings</h2>
+    <div class="card"><p>Theme</p><select onchange="changeTheme(this.value)"><option value="dark">Dark</option><option value="light">Light</option><option value="gold">Gold</option></select></div>
+  </div>
 
-<div id="rules" class="page">
-<div class="card"><h3>📜 How To Play & How To Win!</h3></div>
-<div class="rule"><b>1. How To Play</b><br>Step 1: Go to Ticket<br>Step 2: Predict score for 6 matches<br>Step 3: It's FREE!<br>Step 4: Wait for matches to finish. That's it!</div>
-<div class="rule"><b>2. How To Win Points</b><br>Exact Score = 3 Points ✅<br>Correct Winner or Draw = 1 Point<br>Wrong = 0 Points<br><br>Example: You predict 2-1, real 2-1 = 3 pts! You predict 2-1, real 3-1 = 1 pt!</div>
-<div class="rule"><b>🏆 PRIZES - TOP 1000 WIN!</b><br>1st Place: 500 Pi<br>2nd Place: 250 Pi<br>3rd to 9th: 100 Pi each<br>10th to 50th: 50 Pi<br>51st to 1000th: 10 Pi</div>
-<div class="rule"><b>3. 💰 Withdrawal - NO MINIMUM!</b><br>Playing is FREE! There is NO minimum withdrawal! You can withdraw ALL your winnings anytime - 1 Pi, 10 Pi, 1000 Pi - All yours! Withdraw takes 24h. Use real Pi Wallet.</div>
-<div class="rule"><b>4. ❤️ Donation - 5% For Kids</b><br>5% of EVERY win goes to help kids from EVERY country!</div>
-<div class="rule"><b>5. 🌟 Talents - Be Honest</b><br>Submit only real kids with real talent. Put real Name, Age and Country where talent was found. Fake talents will be removed.</div>
-<div class="rule"><b>6. 🚫 Fair Play - No Cheating!</b><br>1 Account = 1 Person. No multiple accounts. No bots. No insulting. Cheaters = Banned Forever!</div>
-<div class="rule"><b>7. 🔞 Age Rule</b><br>You must be 18+ to play.</div>
-<div class="rule"><b>8. ⚽ Matches</b><br>Predictions close 5 minutes before match starts.</div>
-</div>
+  <div id="language" style="display:none">
+    <h2>🌍 Languages</h2>
+    <div class="card"><select><option>English</option><option>Kirundi</option><option>Kinyarwanda</option><option>Swahili</option><option>French</option></select></div>
+  </div>
 
-<div id="home" class="page">
-<div class="card"><h3>💰 Balance</h3><div class="bal">1,250 Pi</div><div class="row"><div class="mini">Wins<br><b>340 Pi</b></div><div class="mini">Donated ❤️<br><b>15 Pi</b></div></div><a class="btn green" href="#ticket">⚽ PLAY FOR FREE!</a></div>
-<div class="card"><h3>🏆 Prize Pool - Today - 2 Dec!</h3><div class="prize"><span>1st Place</span><b>500 Pi</b></div><div class="prize"><span>2nd Place</span><b>250 Pi</b></div><div class="prize"><span>3rd - 9th</span><b>100 Pi</b></div><div class="prize"><span>10th - 50th</span><b>50 Pi</b></div><div class="prize"><span>51st - 1000th</span><b>10 Pi</b></div><a class="btn yellow" href="#rules">See How To Win 🏆</a></div>
-<div class="card"><h3>🏆 Leaderboard</h3><div class="lead"><span>1. Jean ⭐</span><b>45 pts</b></div><div class="lead"><span>2. Marie</span><b>38 pts</b></div><div class="lead"><span>3. You ✨</span><b>32 pts</b></div></div>
-</div>
+  <div id="sound" style="display:none">
+    <h2>🔊 Sound</h2>
+    <div class="card"><p>Volume</p><input type="range" min="0" max="100" value="80"><br><button onclick="alert('Sound is playing!')">Test Sound</button></div>
+  </div>
 
-<div class="nav">
-<a href="#home">🏠<br>Home</a>
-<a href="#live">🔴<br>Live</a>
-<a href="#ticket">🎟️<br>Ticket</a>
-<a href="#talents">🌟<br>Talents</a>
-<a href="#wallet">💳<br>Wallet</a>
-<a href="#rules">📜<br>Rules</a>
+  <div id="profile" style="display:none">
+    <h2>👤 Profile</h2>
+    <div class="card"><p>Username: <b>@kijana6</b></p><input placeholder="Your name"><input placeholder="Email"><button onclick="alert('Profile saved!')">Save Profile</button></div>
+  </div>
 </div>
 
 <script>
-Pi.init({version:"2.0", sandbox:false});
-async function connectPi(){
-  try{
-    const auth = await Pi.authenticate(['username','payments'], function(p){});
-    document.getElementById('piBtn').textContent = '✅ Connected - @' + auth.user.username;
-    alert('Connected! Karibu @' + auth.user.username);
-  }catch(e){ alert('Ntiwakoranye - Gerageza kongera'); }
+let historyArr = JSON.parse(localStorage.getItem('pikick_history')||'[]');
+function openMenu(){document.getElementById('sidebar').classList.add('open');document.getElementById('overlay').classList.add('show')}
+function closeMenu(){document.getElementById('sidebar').classList.remove('open');document.getElementById('overlay').classList.remove('show')}
+function showSection(id){
+  ['home','search','history','settings','language','sound','profile'].forEach(s=>document.getElementById(s).style.display='none');
+  document.getElementById(id).style.display='block';
+  if(id=='history') renderHistory();
+  closeMenu();
 }
+function doSearch(){
+  let q = document.getElementById('searchInput').value.toLowerCase();
+  document.querySelectorAll('#searchResults .card').forEach(c=>{
+    c.style.display = c.getAttribute('data-name').toLowerCase().includes(q) ? 'block' : 'none';
+  });
+}
+function playGame(name){
+  let now = new Date().toLocaleString();
+  historyArr.unshift(name + ' - ' + now);
+  localStorage.setItem('pikick_history', JSON.stringify(historyArr));
+  alert('You are playing ' + name + '!');
+  renderHistory();
+}
+function renderHistory(){
+  let list = document.getElementById('historyList');
+  if(historyArr.length==0){list.innerHTML='<p>No games played yet.</p>'; return;}
+  list.innerHTML = historyArr.map(h=>'<div class="card">🎮 '+h+'</div>').join('');
+}
+function clearHistory(){historyArr=[];localStorage.removeItem('pikick_history');renderHistory();}
+function changeTheme(v){
+  if(v=='light'){document.body.style.background='#f5f5f5';document.body.style.color='#000'}
+  if(v=='dark'){document.body.style.background='#0f0f1a';document.body.style.color='#fff'}
+  if(v=='gold'){document.body.style.background='#2a2000';document.body.style.color='#f5c518'}
+}
+function logout(){if(confirm('Are you sure you want to logout?')){alert('You are logged out!');window.location.href='/'}}
+renderHistory();
 </script>
-</body></html>
+</body>
+</html>
