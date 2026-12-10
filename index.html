@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PiKick - Play & Win Pi</title>
+<title>PiKick</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
 body{background:#f2f2f2;padding-bottom:80px}
@@ -19,21 +19,22 @@ body{background:#f2f2f2;padding-bottom:80px}
 .small{color:#666;font-size:14px;margin-top:4px}
 .wallet-btn{background:#000;color:white;width:100%;padding:12px;border:none;border-radius:30px;font-weight:bold;margin-top:12px;cursor:pointer}
 .play-btn{background:#00c853;width:100%;padding:14px;border:none;border-radius:12px;font-weight:900;font-size:18px;margin-top:12px;cursor:pointer}
-.team-btn{padding:12px;border:2px solid #ddd;border-radius:12px;background:white;font-weight:bold;cursor:pointer;flex:1}
-.team-btn.selected{background:#ff2e9a;color:white;border-color:#ff2e9a}
+.page{display:none}
+.page.active{display:block}
 .sidebar{position:fixed;top:0;right:-270px;width:270px;height:100%;background:#1a1a2e;transition:.3s;padding:20px;z-index:100;color:white}
 .sidebar.open{right:0}
 .sidebar a{display:block;padding:12px;color:white;text-decoration:none;border-bottom:1px solid #333}
 .close{position:absolute;top:10px;right:15px;font-size:22px;cursor:pointer}
 .overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);display:none;z-index:90}
 .overlay.show{display:block}
-.box{display:none;background:white;margin:12px;border-radius:15px;padding:15px}
-.box input,.box select{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin-top:8px}
-.back{margin-top:10px;padding:8px 15px;border-radius:10px;border:none;background:#eee}
+.back-btn{background:#eee;border:none;padding:10px 18px;border-radius:10px;font-weight:bold;cursor:pointer;margin:12px}
+.match-card{background:white;margin:12px;border-radius:15px;padding:15px}
+.pick{padding:10px;border:2px solid #ddd;border-radius:10px;background:white;font-weight:bold;cursor:pointer;flex:1}
+.pick.sel{background:#ff2e9a;color:white;border-color:#ff2e9a}
 .bottom{position:fixed;bottom:0;left:0;width:100%;background:white;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #ddd;z-index:50}
 .bottom div{text-align:center;font-size:12px;font-weight:bold;cursor:pointer}
 .bottom .active{color:#ff2e9a}
-.match{display:flex;gap:8px;margin-top:10px}
+input,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -42,101 +43,92 @@ body{background:#f2f2f2;padding-bottom:80px}
 <div class="sidebar" id="sidebar">
 <span class="close" onclick="closeMenu()">✖</span>
 <h3 style="color:#f5c518;margin-bottom:15px">Menu</h3>
-<a href="#" onclick="showHome()">🏠 Home</a>
-<a href="#" onclick="openBox('searchBox')">🔍 Search</a>
-<a href="#" onclick="openBox('historyBox');renderHistory()">📜 History</a>
-<a href="#" onclick="openSettings('Settings')">⚙️ Settings</a>
-<a href="#" onclick="openSettings('Languages')">🌍 Languages</a>
-<a href="#" onclick="openSettings('Sound')">🔊 Sound</a>
-<a href="#" onclick="openSettings('Profile')">👤 Profile</a>
+<a href="#" onclick="go('home')">🏠 Home</a>
+<a href="#" onclick="go('search')">🔍 Search</a>
+<a href="#" onclick="go('history')">📜 History</a>
+<a href="#" onclick="go('settings')">⚙️ Settings</a>
+<a href="#" onclick="go('language')">🌍 Languages</a>
+<a href="#" onclick="go('sound')">🔊 Sound</a>
+<a href="#" onclick="go('profile')">👤 Profile</a>
 <a href="#" onclick="logout()">🚪 Logout</a>
 </div>
 
-<div class="top" id="topSection">
+<!-- HOME - APP YAWE NYENE -->
+<div id="home" class="page active">
+<div class="top">
 <div class="top-bar"><div style="color:white;font-weight:bold">⚽ PiKick</div><button class="menu-btn" onclick="openMenu()">☰</button></div>
 <div class="logo">⚽ PiKick</div>
 <div class="sub">PREDICT. WIN PI. GIVE - WORLDWIDE 🌍</div>
-<button class="collect" onclick="collectPi()">COLLECT Pi +10</button>
-<button class="connect" onclick="connectPi()">🟣 Connect with Pi</button>
+<button class="collect" onclick="go('collect')">COLLECT Pi</button>
+<button class="connect" onclick="go('connect')">🟣 Connect with Pi</button>
 </div>
 
-<!-- SEARCH -->
-<div class="box" id="searchBox"><h3>🔍 Search</h3><input id="searchInput" placeholder="Search..." onkeyup="doSearch()"><div id="searchResults" style="margin-top:10px"><div class="s-item" style="padding:10px;background:#f9f9f9;border-radius:10px;margin:5px 0">⚽ Play For Free</div><div class="s-item" style="padding:10px;background:#f9f9f9;border-radius:10px;margin:5px 0">🏆 Prize Pool</div><div class="s-item" style="padding:10px;background:#f9f9f9;border-radius:10px;margin:5px 0">💰 My Wallet</div></div><button class="back" onclick="showHome()">Back</button></div>
-
-<!-- HISTORY -->
-<div class="box" id="historyBox"><h3>📜 History</h3><div id="historyList"></div><button onclick="clearHistory()" style="padding:8px 15px;border:none;border-radius:10px;background:#ff4444;color:white;margin-top:10px">Clear</button> <button class="back" onclick="showHome()">Back</button></div>
-
-<!-- SETTINGS -->
-<div class="box" id="settingsBox"><h3 id="settingsTitle">Settings</h3><div id="settingsContent"></div><button class="back" onclick="showHome()">Back</button></div>
-
-<div id="mainContent">
 <div class="card">
-<div class="balance">💰 Balance: <span id="bal">0</span> Pi</div>
-<div class="small">Wins: <span id="wins">0</span> Pi • Donated: <span id="donated">0</span> Pi ❤️ • Streak: <span id="streak">0</span> Days 🔥</div>
-<button class="wallet-btn" onclick="showWallet()">💰 My Wallet - Check Balance</button>
+<div class="balance">💰 Balance: 1,250 Pi</div>
+<div class="small">Wins: 340 Pi • Donated: 15 Pi ❤️ • Streak: 4 Days 🔥</div>
+<button class="wallet-btn" onclick="go('wallet')">💰 My Wallet - Check Balance</button>
 </div>
 
-<!-- GAME IKORA -->
-<div class="card" id="gameCard">
-<b>🎉 PLAY FOR FREE! <span style="background:#00c853;color:white;padding:3px 10px;border-radius:20px;font-size:12px">FREE</span></b><br>
-<span class="small">Hitamo ikipe izatsinda! Utsinze uronka +50 Pi!</span>
-<p style="margin-top:12px;font-weight:bold">Burundi 🇧🇮 vs Rwanda 🇷🇼</p>
-<div class="match">
-<button class="team-btn" id="btnBurundi" onclick="pickTeam('Burundi')">🇧🇮 Burundi</button>
-<button class="team-btn" id="btnDraw" onclick="pickTeam('Draw')">🤝 Draw</button>
-<button class="team-btn" id="btnRwanda" onclick="pickTeam('Rwanda')">🇷🇼 Rwanda</button>
-</div>
-<div id="gameResult" style="margin-top:12px;font-weight:bold"></div>
-<button class="play-btn" onclick="playNow()">Play For Free Now ⚽</button>
-<button onclick="donatePi()" style="width:100%;padding:10px;border:none;border-radius:10px;background:#ff2e9a;color:white;font-weight:bold;margin-top:8px;cursor:pointer">❤️ Donate 5 Pi</button>
+<div class="card">
+<b>🎉 PLAY FOR FREE!</b><br><span class="small">No Pay! Just Predict & Win! • 18+ Only</span>
+<button class="play-btn" onclick="go('play')">Play For Free Now ⚽</button>
 </div>
 
 <div class="card"><b>🏆 Prize Pool This Week!</b><br><span>1st: 500 Pi<br>2nd: 200 Pi<br>3rd: 100 Pi</span></div>
 </div>
 
+<!-- PLAY - IRAKINGURA -->
+<div id="play" class="page">
+<button class="back-btn" onclick="go('home')">← Back</button>
+<div class="card"><h2>⚽ Play For Free</h2><p class="small">Hitamo ikipe, ukande Predict!</p></div>
+<div class="match-card"><b>Burundi 🇧🇮 vs Rwanda 🇷🇼</b><div style="display:flex;gap:8px;margin-top:10px"><button class="pick" onclick="pick(this,'Burundi')">Burundi</button><button class="pick" onclick="pick(this,'Draw')">Draw</button><button class="pick" onclick="pick(this,'Rwanda')">Rwanda</button></div><button class="play-btn" onclick="confirmPick()">Predict ⚽</button><p id="playMsg" style="margin-top:10px;font-weight:bold"></p></div>
+<div class="match-card"><b>Man City vs Arsenal</b><div style="display:flex;gap:8px;margin-top:10px"><button class="pick" onclick="pick(this,'Man City')">Man City</button><button class="pick" onclick="pick(this,'Draw')">Draw</button><button class="pick" onclick="pick(this,'Arsenal')">Arsenal</button></div><button class="play-btn" onclick="confirmPick()">Predict ⚽</button></div>
+</div>
+
+<!-- COLLECT -->
+<div id="collect" class="page"><button class="back-btn" onclick="go('home')">← Back</button><div class="card"><h2>COLLECT Pi</h2><p class="small">Hano niho ukorera Collect Pi yawe.</p><button class="play-btn" onclick="go('play')">Gukina ubu → Play For Free</button></div></div>
+
+<!-- CONNECT -->
+<div id="connect" class="page"><button class="back-btn" onclick="go('home')">← Back</button><div class="card"><h2>🟣 Connect with Pi</h2><p>Connect your Pi Wallet hano.</p><button class="play-btn" style="background:#6a2bff;color:white">Connect Wallet</button></div></div>
+
+<!-- WALLET -->
+<div id="wallet" class="page"><button class="back-btn" onclick="go('home')">← Back</button><div class="card"><h2>💰 My Wallet</h2><p><b>Balance: 1,250 Pi</b><br>Wins: 340 Pi<br>Donated: 15 Pi<br>Streak: 4 Days</p></div></div>
+
+<!-- SEARCH -->
+<div id="search" class="page"><button class="back-btn" onclick="go('home')">← Back</button><div class="card"><h2>🔍 Search</h2><input id="q" placeholder="Search..." onkeyup="doSearch()"><div id="res" style="margin-top:10px"><div class="s">⚽ Play For Free</div><div class="s">💰 My Wallet</div><div class="s">🏆 Prize Pool</div></div></div></div>
+
+<!-- HISTORY -->
+<div id="history" class="page"><button class="back-btn" onclick="go('home')">← Back</button><div class="card"><h2>📜 History</h2><div id="histList"><p>Nta mukino urakina.</p></div></div></div>
+
+<!-- SETTINGS / LANGUAGE / SOUND / PROFILE -->
+<div id="settings" class="page"><button class="back-btn" onclick="go('home')">← Back</button><div class="card"><h2>⚙️ Settings</h2><p>Notifications</p><select><option>Yes</option><option>No</option></select></div></div>
+<div id="language" class="page"><button class="back-btn" onclick="go('home')">← Back</button><div class="card"><h2>🌍 Languages</h2><select><option>English</option><option>Kirundi</option><option>Kinyarwanda</option><option>Swahili</option><option>French</option></select></div></div>
+<div id="sound" class="page"><button class="back-btn" onclick="go('home')">← Back</button><div class="card"><h2>🔊 Sound</h2><input type="range"><button class="play-btn">Test Sound</button></div></div>
+<div id="profile" class="page"><button class="back-btn" onclick="go('home')">← Back</button><div class="card"><h2>👤 Profile</h2><p>@kijana6</p><input placeholder="Your name"><input placeholder="Email"><button class="play-btn">Save</button></div></div>
+<div id="live" class="page"><button class="back-btn" onclick="go('home')">← Back</button><div class="card"><h2>🔴 Live</h2><p>Imikino iri kubera ubu...</p></div></div>
+<div id="ticket" class="page"><button class="back-btn" onclick="go('home')">← Back</button><div class="card"><h2>🎫 Ticket</h2><p>Tickets zawe hano.</p></div></div>
+<div id="talents" class="page"><button class="back-btn" onclick="go('home')">← Back</button><div class="card"><h2>⭐ Talents</h2><p>Abakinnyi beza...</p></div></div>
+<div id="rules" class="page"><button class="back-btn" onclick="go('home')">← Back</button><div class="card"><h2>📜 Rules</h2><p>1. Play For Free<br>2. Predict<br>3. Win Pi</p></div></div>
+
 <div class="bottom">
-<div class="active" onclick="showHome()">🏠<br>Home</div>
-<div onclick="playNow()">🔴<br>Live</div>
-<div onclick="alert('Ticket: You have 3 free tickets!')">🎫<br>Ticket</div>
-<div onclick="alert('Talents: Top predictor this week!')">⭐<br>Talents</div>
-<div onclick="showWallet()">💰<br>Wallet</div>
-<div onclick="alert('Rules: Predict correctly, win Pi!')">📜<br>Rules</div>
+<div class="active" onclick="go('home')">🏠<br>Home</div>
+<div onclick="go('live')">🔴<br>Live</div>
+<div onclick="go('ticket')">🎫<br>Ticket</div>
+<div onclick="go('talents')">⭐<br>Talents</div>
+<div onclick="go('wallet')">💰<br>Wallet</div>
+<div onclick="go('rules')">📜<br>Rules</div>
 </div>
 
 <script>
-let bal = parseInt(localStorage.getItem('pikick_bal')||'1250');
-let wins = parseInt(localStorage.getItem('pikick_wins')||'340');
-let donated = parseInt(localStorage.getItem('pikick_donated')||'15');
-let streak = parseInt(localStorage.getItem('pikick_streak')||'4');
-let hist = JSON.parse(localStorage.getItem('pikick_hist')||'[]');
-let picked = '';
-function save(){localStorage.setItem('pikick_bal',bal);localStorage.setItem('pikick_wins',wins);localStorage.setItem('pikick_donated',donated);localStorage.setItem('pikick_streak',streak);localStorage.setItem('pikick_hist',JSON.stringify(hist));updateUI()}
-function updateUI(){document.getElementById('bal').innerText=bal.toLocaleString();document.getElementById('wins').innerText=wins;document.getElementById('donated').innerText=donated;document.getElementById('streak').innerText=streak}
+let picked='';
 function openMenu(){document.getElementById('sidebar').classList.add('open');document.getElementById('overlay').classList.add('show')}
 function closeMenu(){document.getElementById('sidebar').classList.remove('open');document.getElementById('overlay').classList.remove('show')}
-function hideAll(){document.getElementById('mainContent').style.display='none';document.getElementById('topSection').style.display='none';['searchBox','historyBox','settingsBox'].forEach(id=>document.getElementById(id).style.display='none')}
-function showHome(){hideAll();document.getElementById('mainContent').style.display='block';document.getElementById('topSection').style.display='block';closeMenu()}
-function openBox(id){hideAll();document.getElementById(id).style.display='block';closeMenu()}
-function collectPi(){bal+=10;streak+=1;hist.unshift('Collected +10 Pi - '+new Date().toLocaleString());save();alert('✅ +10 Pi! Balance: '+bal+' Pi')}
-function connectPi(){alert('🟣 Connected with Pi! Welcome!');}
-function pickTeam(t){picked=t;['btnBurundi','btnDraw','btnRwanda'].forEach(id=>document.getElementById(id).classList.remove('selected'));if(t=='Burundi')document.getElementById('btnBurundi').classList.add('selected');if(t=='Draw')document.getElementById('btnDraw').classList.add('selected');if(t=='Rwanda')document.getElementById('btnRwanda').classList.add('selected');document.getElementById('gameResult').innerText='Wahitamo: '+t+' ✅';}
-function playNow(){
-if(!picked){alert('Hitamo ikipe mbere!');return}
-let teams=['Burundi','Rwanda','Draw'];
-let winner=teams[Math.floor(Math.random()*3)];
-let msg='Result: '+winner+' yatsinze!';
-if(winner==picked){bal+=50;wins+=50;hist.unshift('WIN +50 Pi - '+picked+' - '+new Date().toLocaleString());msg+=' 🎉 WATSINZE +50 Pi!';}
-else{hist.unshift('LOST - Wahitamo '+picked+', hatsinze '+winner+' - '+new Date().toLocaleString());msg+=' 😥 Watsinzwe. Gerageza nanone!';}
-document.getElementById('gameResult').innerText=msg;save();alert(msg+'\nBalance: '+bal+' Pi');
-}
-function donatePi(){if(bal<5){alert('Nta Pi ihagije!');return}bal-=5;donated+=5;hist.unshift('Donated 5 Pi ❤️ - '+new Date().toLocaleString());save();alert('❤️ Murakoze! Watanze 5 Pi. Donated: '+donated)}
-function showWallet(){alert('💰 YOUR WALLET\nBalance: '+bal+' Pi\nWins: '+wins+' Pi\nDonated: '+donated+' Pi\nStreak: '+streak+' Days')}
-function renderHistory(){let l=document.getElementById('historyList');if(hist.length==0){l.innerHTML='<p>No games yet.</p>';return}l.innerHTML=hist.map(h=>'<div style="padding:10px;background:#f9f9f9;border-radius:10px;margin:5px 0">🎮 '+h+'</div>').join('')}
-function clearHistory(){hist=[];save();renderHistory()}
-function doSearch(){let q=document.getElementById('searchInput').value.toLowerCase();document.querySelectorAll('.s-item').forEach(e=>{e.style.display=e.textContent.toLowerCase().includes(q)?'block':'none'})}
-function openSettings(t){hideAll();document.getElementById('settingsBox').style.display='block';document.getElementById('settingsTitle').innerText=t;let c=document.getElementById('settingsContent');if(t=='Settings')c.innerHTML='<p>Notifications</p><select><option>Yes</option><option>No</option></select>';if(t=='Languages')c.innerHTML='<select><option>English</option><option>Kirundi</option><option>Kinyarwanda</option><option>Swahili</option><option>French</option></select>';if(t=='Sound')c.innerHTML='<input type=range><br><button onclick="alert(\'Sound!\')" style="padding:10px;border:none;border-radius:10px;background:#f5c518;font-weight:bold;margin-top:8px">Test Sound</button>';if(t=='Profile')c.innerHTML='<p>@kijana6</p><input placeholder="Your name"><input placeholder="Email"><button onclick="alert(\'Saved!\')" style="padding:10px;border:none;border-radius:10px;background:#f5c518;font-weight:bold;margin-top:8px">Save</button>';closeMenu()}
-function logout(){if(confirm('Logout?')){alert('Logged out!');location.reload()}}
-updateUI();renderHistory();
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);closeMenu();if(id=='history')showHist()}
+function pick(btn,t){picked=t;btn.parentElement.querySelectorAll('.pick').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel')}
+function confirmPick(){if(!picked){document.getElementById('playMsg').innerText='Hitamo ikipe mbere!';return}let h=JSON.parse(localStorage.getItem('pikick_hist')||'[]');h.unshift('Wahitamo '+picked+' - '+new Date().toLocaleString());localStorage.setItem('pikick_hist',JSON.stringify(h));document.getElementById('playMsg').innerText='✅ Wahitamo '+picked+'! Prediction yawe yakiriwe!';}
+function showHist(){let h=JSON.parse(localStorage.getItem('pikick_hist')||'[]');let l=document.getElementById('histList');if(h.length==0){l.innerHTML='<p>Nta mukino urakina.</p>';return}l.innerHTML=h.map(x=>'<div style="padding:8px;background:#f9f9f9;border-radius:8px;margin:5px 0">🎮 '+x+'</div>').join('')}
+function doSearch(){let q=document.getElementById('q').value.toLowerCase();document.querySelectorAll('.s').forEach(e=>{e.style.display=e.textContent.toLowerCase().includes(q)?'block':'none'})}
+function logout(){if(confirm('Logout?'))location.reload()}
 </script>
 </body>
 </html>
